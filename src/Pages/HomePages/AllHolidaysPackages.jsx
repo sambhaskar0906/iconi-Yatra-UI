@@ -3,7 +3,7 @@ import { Typography, Grid, Box, Divider } from '@mui/material';
 import PackageCard from '../../Components/PackageCard';
 
 const packages = [
- { id: '1', dpkg: '101', title: 'Europe', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_408/pkg_408_main.png?1751611781411' },
+  { id: '1', dpkg: '101', title: 'Europe', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_408/pkg_408_main.png?1751611781411' },
   { id: '2', dpkg: '102', title: 'Thailand', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_75/pkg_75_main.jpg?1751613238511' },
   { id: '3', dpkg: '103', title: 'Singapore', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_315/pkg_315_main.png?1751613328441' },
   { id: '4', dpkg: '104', title: 'Singapore', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_314/pkg_314_main.png?1751613328441' },
@@ -35,7 +35,7 @@ const AllHolidaysPackages = () => {
       {/* Show all packages */}
       <Grid container spacing={3} sx={{ textAlign: 'center', justifyContent: 'center' }}>
         {packages.map((pkg, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index} sx={{ display: 'flex', justifyContent: 'center' }}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index} sx={{ display: 'flex', justifyContent: 'center' }}>
             <Box sx={{ width: '100%', maxWidth: 320, margin: '13px' }}>
               <PackageCard {...pkg} />
             </Box>

@@ -11,9 +11,12 @@ import {
   InputLabel,
   Select,
   OutlinedInput,
+  Button,
+  Divider,
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import PackageCard from '../../Components/PackageCard';
+import bannerImg from '../../assets/Banner/banner1.jpg';
 
 const packages = [
   { id: '1', dpkg: '101', title: 'Europe', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_408/pkg_408_main.png?1751611781411' },
@@ -43,80 +46,118 @@ const Holidays = () => {
   const navigate = useNavigate();
   const [selectedFixed, setSelectedFixed] = useState('');
   const [selectedSafari, setSelectedSafari] = useState('');
+  const [visibleCount, setVisibleCount] = useState(8); // initially show 8 packages
 
-  const handleFixedChange = (event) => {
-    setSelectedFixed(event.target.value);
-  };
-
-  const handleSafariChange = (event) => {
-    setSelectedSafari(event.target.value);
-  };
-
-  const filteredPackages = packages.filter((pkg) => {
-    const fixedMatch = selectedFixed ? dropdownOptions.fixed.includes(pkg.title) && pkg.title === selectedFixed : false;
-    const safariMatch = selectedSafari ? dropdownOptions.safari.includes(pkg.title) && pkg.title === selectedSafari : false;
-    if (!selectedFixed && !selectedSafari) return true;
-    return fixedMatch || safariMatch;
-  });
+  const handleFixedChange = (event) => setSelectedFixed(event.target.value);
+  const handleSafariChange = (event) => setSelectedSafari(event.target.value);
 
   const resetFilters = () => {
     setSelectedFixed('');
     setSelectedSafari('');
+    setVisibleCount(8); // reset visible count
   };
 
-  return (
-    <Box sx={{ p: 3, background: '#eee', minHeight: '100vh' }}>
-      <Paper elevation={2} sx={{ mb: 3, p: 2 }}>
-        <Grid container justifyContent="space-between" alignItems="center">
-          <Grid item>
-            <Breadcrumbs>
-              <Link underline="hover" color="inherit" onClick={() => navigate('/')}>Home</Link>
-              <Link underline="hover" color="inherit" onClick={resetFilters}>Holiday Package</Link>
-              {selectedFixed && <Link underline="hover" color="inherit" onClick={() => setSelectedFixed('')}>Fixed Departure</Link>}
-              {selectedFixed && <Typography color="text.primary">{selectedFixed}</Typography>}
-              {selectedSafari && <Link underline="hover" color="inherit" onClick={() => setSelectedSafari('')}>Tiger Safari</Link>}
-              {selectedSafari && <Typography color="text.primary">{selectedSafari}</Typography>}
-            </Breadcrumbs>
-          </Grid>
-          <Grid item>
-            <Box sx={{ display: 'flex', gap: 2 }}>
-              <FormControl size="small" sx={{ minWidth: 160 }}>
-                <InputLabel>Fixed Departure</InputLabel>
-                <Select
-                  value={selectedFixed}
-                  onChange={handleFixedChange}
-                  input={<OutlinedInput label="Fixed Departure" />}
-                >
-                  {dropdownOptions.fixed.map((item, i) => (
-                    <MenuItem key={i} value={item}>{item}</MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-              <FormControl size="small" sx={{ minWidth: 160 }}>
-                <InputLabel>Tiger Safari</InputLabel>
-                <Select
-                  value={selectedSafari}
-                  onChange={handleSafariChange}
-                  input={<OutlinedInput label="Tiger Safari" />}
-                >
-                  {dropdownOptions.safari.map((item, i) => (
-                    <MenuItem key={i} value={item}>{item}</MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-          </Grid>
-        </Grid>
-      </Paper>
+  const filteredPackages = packages.filter((pkg) => {
+    const fixedMatch = selectedFixed ? pkg.title === selectedFixed : false;
+    const safariMatch = selectedSafari ? pkg.title === selectedSafari : false;
+    if (!selectedFixed && !selectedSafari) return true;
+    return fixedMatch || safariMatch;
+  });
 
-      <Grid container spacing={2} sx={{ justifyContent: 'center', textAlign: 'center' }}>
-        {filteredPackages.map((pkg, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
-            <PackageCard title={pkg.title} image={pkg.image} id={pkg.id} dpkg={pkg.dpkg} />
-          </Grid>
-        ))}
-      </Grid>
-    </Box>
+  const loadMore = () => setVisibleCount((prev) => prev + 8);
+
+  return (
+    <>
+      {/* Hero Banner */}
+      <Box
+        sx={{
+          height: { xs: 220, md: 300 },
+          backgroundImage: `url(${bannerImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: '#fff',
+          textAlign: 'center',
+          position: 'relative',
+        }}
+      >
+        {/* Overlay */}
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            bgcolor: 'rgba(0,0,0,0.5)',
+          }}
+        />
+        {/* Banner Text */}
+        <Box sx={{ position: 'relative', zIndex: 1 }}>
+          <Typography variant="h3" fontWeight="bold" sx={{
+            fontSize: { xs: '1.8rem', md: '2rem' },
+          }}>
+            HOLIDAY PACKAGES
+          </Typography>
+          <Typography variant="subtitle1" sx={{
+            fontSize: { xs: '1rem', md: '1rem' },
+          }}>
+            Choose Your Dream Destination
+          </Typography>
+        </Box>
+      </Box>
+
+      <Box sx={{ p: { xs: 2, md: 5 }, background: '#f8f8f8', minHeight: '100vh' }}>
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h6" fontWeight="bold">
+            HOLIDAYS <span style={{ color: 'red' }}>PACKAGES</span>
+          </Typography>
+          <Divider sx={{ mt: 1, borderColor: '#ccc', borderBottomWidth: 5 }} />
+        </Box>
+
+        {/* Package Cards */}
+        <Grid container spacing={3} sx={{ justifyContent: 'center', textAlign: 'center' }}>
+          {filteredPackages.slice(0, visibleCount).map((pkg, idx) => (
+            <Grid size={{ xs: 12, md: 3, sm: 6 }} key={idx} sx={{ display: 'flex', justifyContent: 'center' }}>
+              <PackageCard
+                title={pkg.title}
+                image={pkg.image}
+                id={pkg.id}
+                dpkg={pkg.dpkg}
+                sx={{
+                  transition: 'transform 0.3s, box-shadow 0.3s',
+                  '&:hover': {
+                    transform: 'translateY(-5px)',
+                    boxShadow: '0 12px 25px rgba(0,0,0,0.15)',
+                  },
+                }}
+              />
+            </Grid>
+          ))}
+        </Grid>
+
+        {/* Load More Button */}
+        {visibleCount < filteredPackages.length && (
+          <Box sx={{ mt: 4, textAlign: 'center' }}>
+            <Button
+              variant="contained"
+              onClick={loadMore}
+              sx={{
+                px: 5,
+                py: 1.5,
+                borderRadius: 3,
+                fontWeight: 'bold',
+                '&:hover': { transform: 'translateY(-2px)' },
+              }}
+            >
+              Load More
+            </Button>
+          </Box>
+        )}
+      </Box>
+    </>
   );
 };
 

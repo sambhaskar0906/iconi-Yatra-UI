@@ -5,7 +5,6 @@ import {
   Typography,
   Button,
   useMediaQuery,
-  Container,
   Divider,
   Grid,
 } from '@mui/material';
@@ -80,8 +79,7 @@ const SpecialPackages = () => {
           behavior: 'smooth',
         });
       }
-    }, 3000);
-
+    }, 4000);
     return () => clearInterval(interval);
   }, [cardsToShow]);
 
@@ -92,122 +90,100 @@ const SpecialPackages = () => {
   };
 
   return (
-    <Box sx={{ px: 5, width: '100%', }}>
-      <Box sx={{justifyContent: 'center', alignItems: 'center', backgroundPosition: 'center',}}>
-       <Box sx={{ mb:1, mt:1 }}>
-          <Typography variant="h5" fontWeight="bold">
-            SPECIAL <span style={{ color: 'red' }}>PACKAGES</span>
-          </Typography>
-          <Divider sx={{ borderColor: '#ccc', borderBottomWidth: 5 }} />
-        </Box>
+    <Box sx={{ px: 3, py: 5, position: 'relative', width: '100%', overflow: 'hidden' }}>
+      <Box textAlign="center" mb={3}>
+        <Typography variant="h5" fontWeight="bold">
+          SPECIAL <span style={{ color: 'red' }}>PACKAGES</span>
+        </Typography>
+        <Divider sx={{ borderColor: '#ff5722', borderBottomWidth: 3, mx: 'auto', width: '200px' }} />
+      </Box>
 
-        {/* Left Arrow */}
-        <IconButton
-          onClick={() => scroll('left')}
+      {/* Cards */}
+      <Grid>
+        <Box
+          ref={scrollRef}
           sx={{
-            position: 'absolute',
-            left: 0,
-            top: '50%',
-            transform: 'translateY(-50%)',
-            zIndex: 0,
-            backgroundColor: '#fff',
-            
+            display: 'flex',
+            gap: 3, // manageable spacing
+            overflowX: 'scroll',
+            overflowY: 'hidden',
+            scrollBehavior: 'smooth',
+            scrollSnapType: 'x mandatory',
+            width: '100%',
+            px: 2, // left-right padding to avoid cut
+            scrollbarWidth: 'none', // Firefox
+            msOverflowStyle: 'none', // IE/Edge
+            '&::-webkit-scrollbar': { display: 'none' }, // Chrome/Safari
           }}
         >
-          {/* <ChevronLeft /> */}
-        </IconButton>
-
-        <Grid spacing={2} sx={{backgroundPosition: 'center' ,   textAlign: 'center', justifyContent: 'center'}}>
-          <Box
-            ref={scrollRef}
-            sx={{
-              display: 'flex',
-              gap: 5,
-              overflowX: 'auto',
-              overflowY: 'hidden',
-              scrollBehavior: 'smooth',
-              scrollSnapType: 'x mandatory',
-              width: '100%',
-              '&::-webkit-scrollbar': { display: 'none' },
-            }}
-          >
-            {packages.map((pkg, i) => (
+          {packages.map((pkg, i) => (
+            <Box
+              key={i}
+              onClick={() => Click(pkg.id, pkg.dpkg)}
+              sx={{
+                flex: `0 0 calc(${cardWidthPercent}% - 16px)`, // minus gap handling
+                height: isMobile ? 200 : isTablet ? 220 : 260,
+                borderRadius: '15px',
+                overflow: 'hidden',
+                position: 'relative',
+                cursor: 'pointer',
+                scrollSnapAlign: 'center',
+                backgroundImage: `url(${pkg.image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                transition: 'transform 0.4s ease',
+                boxShadow: 4,
+                '&:hover': {
+                  transform: 'scale(1.05)',
+                  boxShadow: 8,
+                },
+              }}
+            >
+              {/* Gradient Overlay */}
               <Box
-                key={i}
-                onClick={() => Click(pkg.id, pkg.dpkg)}
                 sx={{
-                  flex: `0 0 ${cardWidthPercent}%`,
-                  height: isMobile ? 180 : isTablet ? 200 : 240,
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  boxShadow: 3,
-                  backgroundImage: `url(${pkg.image})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  cursor: 'pointer',
-                  scrollSnapAlign: 'center',
-                  position: 'relative',
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2))',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'flex-end',
+                  alignItems: 'center',
+                  p: 2,
                 }}
               >
-                {/* Dark Overlay */}
-                <Box
+                <Typography
+                  variant={isMobile ? 'body2' : 'body1'}
+                  fontWeight="bold"
+                  color="#fff"
+                  textAlign="center"
+                  sx={{ mb: 1 }}
+                >
+                  {pkg.title}
+                </Typography>
+                <Button
+                  variant="contained"
+                  size="small"
                   sx={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    alignItems: 'center',
+                    textTransform: 'none',
+                    fontSize: isMobile ? '0.75rem' : '0.85rem',
+                    borderRadius: '20px',
                     px: 2,
-                    zIndex: 2,
+                    backgroundColor: '#ff5722',
+                    boxShadow: '0px 3px 8px rgba(0,0,0,0.3)',
+                    '&:hover': { backgroundColor: '#e64a19' },
                   }}
                 >
-                  <Typography
-                    variant={isMobile ? 'body2' : 'body1'}
-                    fontWeight="bold"
-                    color="#fff"
-                    textAlign="center"
-                    sx={{ mb: 1 }}
-                  >
-                    {pkg.title}
-                  </Typography>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    sx={{
-                      textTransform: 'none',
-                      fontSize: isMobile ? '0.7rem' : '0.8rem',
-                      backgroundColor: '#ff5722',
-                      '&:hover': { backgroundColor: '#e64a19' },
-                    }}
-                  >
-                    Send Query
-                  </Button>
-                </Box>
+                  Send Query
+                </Button>
               </Box>
-            ))}
-          </Box>
-        </Grid>
+            </Box>
+          ))}
+        </Box>
 
-        {/* Right Arrow */}
-        <IconButton
-          onClick={() => scroll('right')}
-          sx={{
-            position: 'absolute',
-            right: 0,
-            top: '50%',
-            transform: 'translateY(-50%)',
-            zIndex: 10,
-            backgroundColor: '#fff',
-          }}
-        >
-          {/* <ChevronRight /> */}
-        </IconButton>
-      </Box>
+      </Grid>
+
     </Box>
-    
-    
   );
 };
 

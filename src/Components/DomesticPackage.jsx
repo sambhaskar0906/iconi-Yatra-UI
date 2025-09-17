@@ -1,15 +1,12 @@
 import React, { useRef, useEffect } from 'react';
 import {
   Box,
-  IconButton,
   Typography,
   Button,
   useMediaQuery,
-  Container,
-    Divider,
-    Grid,
+  Divider,
+  Grid,
 } from '@mui/material';
-import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
 const packages = [
@@ -60,18 +57,7 @@ const DomesticPackage = () => {
   const cardsToShow = isMobile ? 1 : isTablet ? 2 : 3;
   const cardWidthPercent = 100 / cardsToShow;
 
-  const scroll = (direction) => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({
-        left:
-          direction === 'left'
-            ? -scrollRef.current.offsetWidth / cardsToShow
-            : scrollRef.current.offsetWidth / cardsToShow,
-        behavior: 'smooth',
-      });
-    }
-  };
-
+  // Auto slide effect
   useEffect(() => {
     const interval = setInterval(() => {
       if (scrollRef.current) {
@@ -80,144 +66,111 @@ const DomesticPackage = () => {
           behavior: 'smooth',
         });
       }
-    }, 1000);
-
+    }, 4000);
     return () => clearInterval(interval);
   }, [cardsToShow]);
 
-  const Click = (id, dpkg) => {
+  const handleClick = (id, dpkg) => {
     if (id && dpkg) {
       navigate(`/package-details?id=${id}&Dpkg=${dpkg}`);
     }
   };
 
   return (
-    <Box  sx={{ px: 5, width: '100%', }}>
-      <Box sx={{justifyContent: 'center', alignItems: 'center', backgroundPosition: 'center',}}>
-        <Box sx={{ mb: 1, mt:1 }}>
-        {/* Text content */}
+    <Box sx={{ px: 3, py: 5, position: 'relative', width: '100%', overflow: 'hidden' }}>
+      {/* Section Title */}
+      <Box textAlign="center" mb={3}>
         <Typography variant="h5" fontWeight="bold">
           DOMESTIC <span style={{ color: 'red' }}>PACKAGES</span>
         </Typography>
-  
-        {/* Line under the text */}
-        <Divider sx={{ borderColor: '#ccc', borderBottomWidth: 5 }} />
-        </Box>
-  
-          {/* Left Arrow */}
-          <IconButton
-            onClick={() => scroll('left')}
-            sx={{
-              position: 'absolute',
-            
-              top: '65%',
-              transform: 'translateY(-50%)',
-              zIndex: 1,
-              backgroundColor: '#fff',
-            }}
-          >
-            {/* <ChevronLeft /> */}
-          </IconButton>
-  
-          {/* Carousel */}
-          <Grid spacing={8} sx={{backgroundPosition: 'center' , px: 1,  textAlign: 'center', justifyContent: 'center'}}>
-           <Box
-            ref={scrollRef}
-            sx={{
-              display: 'flex',
-              gap: 5,
-              overflowX: 'auto',
-              overflowY: 'hidden',
-              scrollBehavior: 'smooth',
-              scrollSnapType: 'x mandatory',
-              '&::-webkit-scrollbar': { display: 'none' },
-            }}
-          >
-            {packages.map((pkg, i) => (
+        <Divider sx={{ borderColor: '#ff5722', borderBottomWidth: 3, mx: 'auto', width: '200px' }} />
+      </Box>
+
+      {/* Cards */}
+      <Grid>
+        <Box
+          ref={scrollRef}
+          sx={{
+            display: 'flex',
+            gap: 3,
+            overflowX: 'scroll',
+            overflowY: 'hidden',
+            scrollBehavior: 'smooth',
+            scrollSnapType: 'x mandatory',
+            width: '100%',
+            px: 2,
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+            '&::-webkit-scrollbar': { display: 'none' },
+          }}
+        >
+          {packages.map((pkg, i) => (
+            <Box
+              key={i}
+              onClick={() => handleClick(pkg.id, pkg.dpkg)}
+              sx={{
+                flex: `0 0 calc(${cardWidthPercent}% - 16px)`, // gap adjust
+                height: isMobile ? 200 : isTablet ? 220 : 260,
+                borderRadius: '15px',
+                overflow: 'hidden',
+                position: 'relative',
+                cursor: 'pointer',
+                scrollSnapAlign: 'center',
+                backgroundImage: `url(${pkg.image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                transition: 'transform 0.4s ease',
+                boxShadow: 4,
+                '&:hover': {
+                  transform: 'scale(1.05)',
+                  boxShadow: 8,
+                },
+              }}
+            >
+              {/* Overlay */}
               <Box
-                key={i}
-                onClick={() => handleClick(pkg.id, pkg.dpkg)}
                 sx={{
-                  flex: `0 0 ${cardWidthPercent}%`,
-                  height: isMobile ? 160 : isTablet ? 190 : 240,
-                  borderRadius: '',
-                  overflow: 'hidden',
-                  boxShadow: 3,
-                  backgroundImage: `url(${pkg.image})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  cursor: 'pointer',
-                  scrollSnapAlign: 'center',
-                  position: 'relative',
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2))',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'flex-end',
+                  alignItems: 'center',
+                  p: 2,
                 }}
               >
-                {/* Inner Border */}
-                <Box
+                <Typography
+                  variant={isMobile ? 'body2' : 'body1'}
+                  fontWeight="bold"
+                  color="#fff"
+                  textAlign="center"
+                  sx={{ mb: 1 }}
+                >
+                  {pkg.title}
+                </Typography>
+                <Button
+                  variant="contained"
+                  size="small"
                   sx={{
-                    position: 'absolute',
-                    inset: 35,
-                    borderRadius: '',
-                    border: '5px solid rgba(255, 255, 255, 0.5)',
-                    zIndex: 1,
-                  }}
-                />
-                {/* Overlay */}
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    inset: 0,
-                    backgroundColor: 'rgba(0, 0, 0, 0.35)',
-                    borderRadius: '',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    zIndex: 2,
-                    color: '#fff',
-                    textAlign: 'center',
+                    textTransform: 'none',
+                    fontSize: isMobile ? '0.75rem' : '0.85rem',
+                    borderRadius: '20px',
                     px: 2,
+                    backgroundColor: '#ff5722',
+                    boxShadow: '0px 3px 8px rgba(0,0,0,0.3)',
+                    '&:hover': { backgroundColor: '#e64a19' },
                   }}
                 >
-                  <Typography
-                    variant={isMobile ? 'body2' : 'body1'}
-                    fontWeight="bold"
-                    sx={{ mb: 1 }}
-                  >
-                    {pkg.title}
-                  </Typography>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    sx={{ textTransform: 'none', fontSize: isMobile ? '0.7rem' : '0.8rem' }}
-                  >
-                    Send Query
-                  </Button>
-                </Box>
+                  Send Query
+                </Button>
               </Box>
-            ))}
-          </Box>
-          </Grid>
-          
-  
-          {/* Right Arrow */}
-          <IconButton
-            onClick={() => scroll('right')}
-            sx={{
-              position: 'absolute',
-              right: 10,
-              top: '65%',
-              transform: 'translateY(-50%)',
-              zIndex: 1,
-              backgroundColor: '#fff',
-            }}
-          >
-            {/* <ChevronRight /> */}
-          </IconButton>
+            </Box>
+          ))}
         </Box>
+      </Grid>
     </Box>
-      
-      
-    );
+  );
 };
 
 export default DomesticPackage;

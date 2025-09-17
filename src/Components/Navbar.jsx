@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   AppBar,
   Toolbar,
-  Typography,
   Box,
   Menu,
   MenuItem,
@@ -11,22 +10,27 @@ import {
   IconButton,
   Drawer,
   List,
-  ListItem,
+  ListItemButton,
   ListItemText,
-  useMediaQuery
-} from '@mui/material';
-import { Link } from 'react-router-dom';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import MenuIcon from '@mui/icons-material/Menu';
-import CloseIcon from '@mui/icons-material/Close';
-import logo from '../assets/Logo/logo.png'
-//import FixDeparture from '../Pages/HomePages/FixDeparture';
+  Collapse,
+  Divider,
+  Typography,
+  useMediaQuery,
+} from "@mui/material";
+import { Link, useLocation } from "react-router-dom";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import MenuIcon from "@mui/icons-material/Menu";
+import logo from "../assets/Logo/logoiconic.jpg";
 
 const Navbar = () => {
   const [anchorEl, setAnchorEl] = useState(null);
-  const [menuType, setMenuType] = useState('');
+  const [menuType, setMenuType] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const isMobile = useMediaQuery('(max-width:900px)');
+  const [openCollapse, setOpenCollapse] = useState({});
+  const isMobile = useMediaQuery("(max-width:900px)");
+  const location = useLocation();
 
   const OpenMenu = (event, type) => {
     setAnchorEl(event.currentTarget);
@@ -35,137 +39,264 @@ const Navbar = () => {
 
   const CloseMenu = () => {
     setAnchorEl(null);
-    setMenuType('');
-  };
-
-  const dropdownMenus = [
-    { label: 'Domestic', key: 'domestic' },
-    { label: 'International', key: 'international' }
-  ];
-
-  const dropdownOptions = {
-
-    domestic: ['All', 'Andaman and Nicobar', 'Ladakh', 'Kerala', 'Goa', 'Himachal Pradesh', 'Kashmir', 'Rajasthan', 'Uttarakhand'],
-    international: ['All', 'Maldives', 'Europe', 'Thailand', 'Singapore', 'Bali', 'Dubai', 'Mauritius']
+    setMenuType("");
   };
 
   const toggleDrawer = () => {
     setDrawerOpen(!drawerOpen);
   };
 
+  const handleCollapse = (key) => {
+    setOpenCollapse((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const dropdownMenus = [
+    { label: "Domestic", key: "domestic" },
+    { label: "International", key: "international" },
+  ];
+
+  const dropdownOptions = {
+    domestic: [
+      "All",
+      "Andaman and Nicobar",
+      "Ladakh",
+      "Kerala",
+      "Goa",
+      "Himachal Pradesh",
+      "Kashmir",
+      "Rajasthan",
+      "Uttarakhand",
+    ],
+    international: [
+      "All",
+      "Maldives",
+      "Europe",
+      "Thailand",
+      "Singapore",
+      "Bali",
+      "Dubai",
+      "Mauritius",
+    ],
+  };
+
+  const isActive = (path) => location.pathname === path;
+  const isParentActive = (key) =>
+    location.pathname === `/${key}` || location.pathname.startsWith(`/${key}/`);
+
   return (
-    <Box sx={{ width: '100%' }}>
-      <AppBar position="static" color="transparent" sx={{ px: 1, width: '100%' }}>
+    <Box sx={{ width: "100%" }}>
+      <AppBar
+        position="static"
+        color="transparent"
+        sx={{ px: 1, boxShadow: "none", borderBottom: "1px solid #eee" }}
+      >
         <Container maxWidth="xl">
-          <Toolbar sx={{ justifyContent: 'space-between' }}>
-
+          <Toolbar sx={{ justifyContent: "space-between", py: 1 }}>
             {/* Logo */}
-            <Box component={Link} to="/" sx={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-              <img
-                src={logo}
-                alt="Logo"
-                height="50"
-                style={{ marginRight: '8px' }}
-                backgroundPosition="center"
-              />
-
+            <Box
+              component={Link}
+              to="/"
+              sx={{ display: "flex", alignItems: "center", textDecoration: "none" }}
+            >
+              <img src={logo} alt="Logo" height="40" />
             </Box>
 
-            {/* Right Side - Desktop vs Mobile */}
-            {isMobile ? (
-              <>
-                <IconButton onClick={toggleDrawer} sx={{ color: '#1f3c65' }}>
-                  {drawerOpen ? <CloseIcon /> : <MenuIcon />}
-                </IconButton>
+            {/* Desktop Menu */}
+            {!isMobile ? (
+              <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}>
+                {/* Home */}
+                <Button
+                  component={Link}
+                  to="/"
+                  sx={{
+                    textTransform: "none",
+                    fontWeight: 700,
+                    color: isActive("/") ? "#1f3c65" : "black",
+                    borderBottom: isActive("/") ? "3px solid #1f3c65" : "3px solid transparent",
+                    pb: "6px",
+                  }}
+                >
+                  Home
+                </Button>
 
-                <Drawer anchor="right" open={drawerOpen} onClose={toggleDrawer}>
-                  <Box sx={{ width: 250, mt: 5 }}>
-                    <List>
-                      <ListItem button component={Link} to="/" onClick={toggleDrawer}>
-                        <ListItemText primary="Home" />
-                      </ListItem>
-
-                      {dropdownMenus.map(({ label, key }) => (
-                        <Box key={key}>
-                          <ListItem>
-                            <ListItemText primary={label} />
-                          </ListItem>
-                          {(dropdownOptions[key] || []).map((item, i) => (
-                            <ListItem
-                              key={i}
-                              button
-                              component={Link}
-                              to={`/${key}/${item.toLowerCase().replace(/\s/g, '-')}`}
-                              onClick={toggleDrawer}
-                              sx={{ pl: 4 }}
-                            >
-                              <ListItemText primary={item} />
-                            </ListItem>
-                          ))}
-                        </Box>
-                      ))}
-                      <ListItem button component={Link} to="/holidays" onClick={toggleDrawer}>
-                        <ListItemText primary="Holidays" />
-                      </ListItem>
-                      <ListItem button component={Link} to="/yatra" onClick={toggleDrawer}>
-                        <ListItemText primary="Yatra" />
-                      </ListItem>
-                      <ListItem button component={Link} to="/services" onClick={toggleDrawer}>
-                        <ListItemText primary="Services" />
-                      </ListItem>
-                      <ListItem button component={Link} to="/contact" onClick={toggleDrawer}>
-                        <ListItemText primary="Contact Us" />
-                      </ListItem>
-
-
-                    </List>
-                  </Box>
-                </Drawer>
-              </>
-            ) : (
-              <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', backgroundPosition: 'center' }}>
-                <Button component={Link} to="/" sx={{ color: '#1f3c65', textTransform: 'none' }}>Home</Button>
-
-
+                {/* Dropdown Menus */}
                 {dropdownMenus.map(({ label, key }) => (
-                  <Box key={key}>
+                  <Box
+                    key={key}
+                    sx={{ position: "relative", display: "inline-block" }}
+                    onMouseEnter={(e) => OpenMenu(e, key)}
+                    onMouseLeave={CloseMenu}
+                  >
                     <Button
-                      onClick={(e) => OpenMenu(e, key)}
-                      sx={{ color: '#1f3c65', textTransform: 'none' }}
                       endIcon={<ArrowDropDownIcon />}
-
+                      sx={{
+                        textTransform: "none",
+                        fontWeight: 700,
+                        color: isParentActive(key) ? "#1f3c65" : "black",
+                        borderBottom: isParentActive(key)
+                          ? "3px solid #1f3c65"
+                          : "3px solid transparent",
+                        pb: "6px",
+                      }}
                     >
                       {label}
                     </Button>
+
                     <Menu
                       anchorEl={anchorEl}
                       open={Boolean(anchorEl) && menuType === key}
                       onClose={CloseMenu}
+                      MenuListProps={{
+                        onMouseEnter: () => { },
+                        onMouseLeave: CloseMenu,
+                      }}
+                      PaperProps={{
+                        sx: { mt: 1, borderRadius: 2, boxShadow: 4, minWidth: 220 },
+                      }}
                     >
-                      {(dropdownOptions[key] || []).map((item, i) => (
-                        <MenuItem
-                          key={i}
-                          component={Link}
-                          to={`/${key}/${item.toLowerCase().replace(/\s/g, '-')}`}
-                          onClick={CloseMenu}
-                        >
-                          {item}
-                        </MenuItem>
-                      ))}
+                      {(dropdownOptions[key] || []).map((item, i) => {
+                        const path = `/${key}/${item.toLowerCase().replace(/\s/g, "-")}`;
+                        return (
+                          <MenuItem
+                            key={i}
+                            component={Link}
+                            to={path}
+                            onClick={CloseMenu}
+                            sx={{
+                              fontWeight: isActive(path) ? 700 : 500,
+                              color: isActive(path) ? "#1f3c65" : "black",
+                              "&:hover": {
+                                background: "linear-gradient(to right, #e3f2fd, #bbdefb)",
+                                color: "#1f3c65",
+                                fontWeight: 700,
+                              },
+                            }}
+                          >
+                            {item}
+                          </MenuItem>
+                        );
+                      })}
                     </Menu>
                   </Box>
                 ))}
-                <Button component={Link} to="/holidays" sx={{ color: '#1f3c65', textTransform: 'none' }}>Holidays</Button>
-                <Button component={Link} to="/yatra" sx={{ color: '#1f3c65', textTransform: 'none' }}>Yatra</Button>
-                <Button component={Link} to="/services" sx={{ color: '#1f3c65', textTransform: 'none' }}>Services</Button>
-                <Button component={Link} to="/contact" sx={{ color: '#1f3c65', textTransform: 'none' }}>Contact Us</Button>
+
+                {/* Static Links */}
+                {["holidays", "yatra", "services", "contact"].map((page) => (
+                  <Button
+                    key={page}
+                    component={Link}
+                    to={`/${page}`}
+                    sx={{
+                      textTransform: "none",
+                      fontWeight: 700,
+                      color: isActive(`/${page}`) ? "#1f3c65" : "black",
+                      borderBottom: isActive(`/${page}`)
+                        ? "3px solid #1f3c65"
+                        : "3px solid transparent",
+                      pb: "6px",
+                    }}
+                  >
+                    {page.charAt(0).toUpperCase() + page.slice(1)}
+                  </Button>
+                ))}
               </Box>
+            ) : (
+              // Mobile Drawer Toggle Button
+              <IconButton onClick={toggleDrawer} sx={{ color: "#1f3c65" }}>
+                <MenuIcon fontSize="medium" />
+              </IconButton>
             )}
           </Toolbar>
         </Container>
       </AppBar>
-    </Box>
 
+      {/* Drawer for Mobile */}
+      <Drawer anchor="left" open={drawerOpen} onClose={toggleDrawer}>
+        <Box sx={{ width: 270, p: 2 }}>
+          {/* Drawer Header with Logo */}
+          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            <img src={logo} alt="Logo" height="40" />
+          </Box>
+          <Divider sx={{ mb: 2 }} />
+
+          <List>
+            {/* Home */}
+            <ListItemButton
+              component={Link}
+              to="/"
+              onClick={toggleDrawer}
+              sx={{
+                fontWeight: isActive("/") ? 700 : 500,
+                borderLeft: isActive("/") ? "4px solid #1f3c65" : "4px solid transparent",
+                color: isActive("/") ? "#1f3c65" : "black",
+              }}
+            >
+              <ListItemText primary="Home" />
+            </ListItemButton>
+
+            {/* Dropdown (Domestic / International) */}
+            {dropdownMenus.map(({ label, key }) => (
+              <Box key={key}>
+                <ListItemButton onClick={() => handleCollapse(key)}>
+                  <ListItemText
+                    primary={label}
+                    primaryTypographyProps={{
+                      fontWeight: isParentActive(key) ? 700 : 500,
+                      color: isParentActive(key) ? "#1f3c65" : "black",
+                    }}
+                  />
+                  {openCollapse[key] ? <ExpandLess /> : <ExpandMore />}
+                </ListItemButton>
+                <Collapse in={openCollapse[key]} timeout="auto" unmountOnExit>
+                  <List component="div" disablePadding>
+                    {(dropdownOptions[key] || []).map((item, i) => {
+                      const path = `/${key}/${item.toLowerCase().replace(/\s/g, "-")}`;
+                      return (
+                        <ListItemButton
+                          key={i}
+                          component={Link}
+                          to={path}
+                          onClick={toggleDrawer}
+                          sx={{
+                            pl: 4,
+                            fontWeight: isActive(path) ? 700 : 400,
+                            borderLeft: isActive(path) ? "4px solid #1f3c65" : "4px solid transparent",
+                            color: isActive(path) ? "#1f3c65" : "black",
+                          }}
+                        >
+                          <ListItemText primary={item} />
+                        </ListItemButton>
+                      );
+                    })}
+                  </List>
+                </Collapse>
+              </Box>
+            ))}
+
+            <Divider sx={{ my: 1 }} />
+
+            {/* Static Links */}
+            {["holidays", "yatra", "services", "contact"].map((page) => (
+              <ListItemButton
+                key={page}
+                component={Link}
+                to={`/${page}`}
+                onClick={toggleDrawer}
+                sx={{
+                  fontWeight: isActive(`/${page}`) ? 700 : 500,
+                  borderLeft: isActive(`/${page}`)
+                    ? "4px solid #1f3c65"
+                    : "4px solid transparent",
+                  color: isActive(`/${page}`) ? "#1f3c65" : "black",
+                }}
+              >
+                <ListItemText primary={page.charAt(0).toUpperCase() + page.slice(1)} />
+              </ListItemButton>
+            ))}
+          </List>
+        </Box>
+      </Drawer>
+    </Box>
   );
 };
 

@@ -63,7 +63,7 @@ const packages = [
 
 const AllLatestPackages = () => {
   return (
-    <Box sx={{ px: 2, width: '100%' }}>
+    <Box sx={{ px: { xs: 2, md: 5 }, width: '100%' }}>
       {/* Title */}
       <Box sx={{ mb: 3 }}>
         <Typography variant="h6" fontWeight="bold">
@@ -75,7 +75,7 @@ const AllLatestPackages = () => {
       {/* Show all packages */}
       <Grid container spacing={3} sx={{ textAlign: 'center', justifyContent: 'center' }}>
         {packages.map((pkg, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index} sx={{ display: 'flex', justifyContent: 'center' }}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index} sx={{ display: 'flex', justifyContent: 'center' }}>
             <Box sx={{ width: '100%', maxWidth: 320, margin: '13px' }}>
               <PackageCard {...pkg} />
             </Box>

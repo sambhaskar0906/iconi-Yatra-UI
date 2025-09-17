@@ -7,51 +7,96 @@ import {
   Button,
   Stack,
   useMediaQuery,
+  Paper,
+  Divider,
 } from '@mui/material';
 import PhoneIcon from '@mui/icons-material/Phone';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
+import bannerImg from '../../assets/Banner/banner4.jpg';
 
 const ContactUs = () => {
   const isMobile = useMediaQuery('(max-width:600px)');
 
   return (
     <>
-      <Box sx={{ p: 4, backgroundColor: '#fafafa' }}>
-        <Grid container spacing={4} mt={2} sx={{px:5}}>
+      {/* Hero Banner */}
+      <Box
+        sx={{
+          position: 'relative',
+          height: { xs: 220, md: 300 },
+          backgroundImage: `url(${bannerImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: '#fff',
+          textAlign: 'center',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'rgba(0,0,0,0.5)', // <-- overlay color
+            zIndex: 1,
+          },
+        }}
+      >
+        <Box
+          sx={{
+            position: 'relative',
+            zIndex: 2, // <-- text overlay ke upar dikhe
+            p: { xs: 2, md: 4 },
+            borderRadius: 3,
+          }}
+        >
+          <Typography variant="h3" fontWeight="bold" sx={{
+            fontSize: { xs: '1.8rem', md: '2rem' },
+          }}>
+            CONTACT US
+          </Typography>
+          <Typography variant="subtitle1" sx={{ fontSize: { xs: '1rem', md: '1rem' }, }}>
+            We’re here to assist you anytime, anywhere
+          </Typography>
+        </Box>
+      </Box>
+
+
+      {/* Main Section */}
+      <Box sx={{ py: 6, backgroundColor: '#f9f9f9' }}>
+        <Grid container spacing={4} sx={{ px: { xs: 2, md: 8 } }}>
           {/* Left Side - Contact Info */}
-          <Grid item xs={12} md={5}>
-            <Box
+          <Grid size={{ xs: 12, md: 5 }}>
+            <Paper
+              elevation={4}
               sx={{
-                background: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)',
+                background: 'linear-gradient(135deg, #2a5298 0%, #1e3c72 100%)',
                 borderRadius: 4,
                 color: 'white',
                 height: '100%',
-                px: 3,
-                py: 4,
-
+                p: { xs: 3, md: 4 },
+                boxShadow: '0px 6px 18px rgba(0,0,0,0.3)',
               }}
             >
-              <Box sx={{ml:2,width:'50%'}}>
-                <Typography
-                variant="subtitle1"
-                color="orange"
-                fontWeight="bold"
-                gutterBottom
-              >
-                Contact info
+              <Typography variant="h6" color="orange" fontWeight="bold" gutterBottom>
+                Contact Info
               </Typography>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
+              <Typography variant="h5" fontWeight="bold" gutterBottom>
                 Let's Connect With Us
               </Typography>
               <Typography variant="body2" gutterBottom>
                 We will help you regarding your query 24/7
               </Typography>
 
-              <Stack direction="row" spacing={2} alignItems="flex-start" mt={3}>
+              <Divider sx={{ my: 2, borderColor: 'rgba(255,255,255,0.3)' }} />
+
+              <Stack direction="row" spacing={2} alignItems="flex-start" mt={2}>
                 <PhoneIcon />
                 <Box>
-                  <Typography fontWeight="bold">Phone number</Typography>
+                  <Typography fontWeight="bold">Phone Numbers</Typography>
                   <Typography>+91 1204099066</Typography>
                   <Typography>+91 9696974038</Typography>
                 </Box>
@@ -59,68 +104,94 @@ const ContactUs = () => {
 
               <Stack direction="row" spacing={2} alignItems="flex-start" mt={3}>
                 <LocationOnIcon />
-                <Box>
-                  <Typography fontWeight="bold">Corporate office</Typography>
-                  <Typography>Office no. 47 & 48</Typography>
-                  <Typography>
-                    2nd floor, Girnar Palace, Aditya Circle,<br/> GIDC-Vapi, Gujarat
-                  </Typography>
-                  <Typography>Pincode 396191</Typography>
+                <Box mt={3}>
+                  <Typography fontWeight="bold">Office Address</Typography>
+                  <Typography>B-25 Sector-64, Noida (201307), Uttar Pradesh</Typography>
                 </Box>
               </Stack>
-
-              <Box mt={3}>
-                <Typography fontWeight="bold">Development center Noida</Typography>
-                <Typography>B-25 Sector-64, Noida (201307), Uttar Pradesh</Typography>
-              </Box>
 
               <Stack direction="row" spacing={2} alignItems="center" mt={3}>
                 <MailOutlineIcon />
                 <Box>
-                  <Typography fontWeight="bold">Contact Info</Typography>
-                  <Typography>info@iconicyatra.ln</Typography>
+                  <Typography fontWeight="bold">Email</Typography>
+                  <Typography>info@iconicyatra.in</Typography>
                 </Box>
               </Stack>
-              </Box>
-            </Box>
+            </Paper>
           </Grid>
 
           {/* Right Side - Contact Form */}
-          <Grid item xs={12} md={7}>
-            <Typography variant="h4" fontWeight="bold" gutterBottom textAlign={'center'} mb={10}>
-              Let's Send Us a Message Below
-            </Typography>
-            <Grid container spacing={3}>
-              <Box item xs={12} sm={6} sx={{width:'50%'}}>
-                <TextField label="Your Name*" fullWidth required />
-              </Box>
-              <Box item xs={12} sm={6} sx={{width:'50%'}}>
-                <TextField label="Your Email*" type="email" fullWidth required />
-              </Box>
-              <Grid item xs={12} sx={{width:'100%'}}>
-                <TextField
-                 label="Your Message*"
-                 multiline
-                 rows={5}
-                 fullWidth
-                 required
-               />
-             </Grid>
+          <Grid size={{ xs: 12, md: 7 }}>
+            <Paper
+              elevation={3}
+              sx={{
+                p: { xs: 3, md: 5 },
+                borderRadius: 4,
+                background: '#fff',
+                boxShadow: '0px 6px 18px rgba(0,0,0,0.1)',
+              }}
+            >
+              <Typography
+                variant="h5"
+                fontWeight="bold"
+                gutterBottom
+                textAlign="center"
+                mb={4}
+              >
+                Send Us a Message
+              </Typography>
 
-              <Grid item xs={12}>
-                <Button
-                  variant="contained"
-                  sx={{
-                    backgroundColor: '#1a237e',
-                    px: 4,
-                    py: 1.5,
-                    borderRadius: '30px',
-                  }}
-                >
-                  SEND MESSAGE
-                </Button>
+              <Grid container spacing={3}>
+                <Grid size={{ xs: 12, md: 6 }}>
+                  <TextField
+                    label="Your Name*"
+                    fullWidth
+                    required
+                    variant="outlined"
+                  />
+                </Grid>
+                <Grid size={{ xs: 12, md: 6 }}>
+                  <TextField
+                    label="Your Email*"
+                    type="email"
+                    fullWidth
+                    required
+                    variant="outlined"
+                  />
+                </Grid>
+                <Grid size={{ xs: 12 }}>
+                  <TextField
+                    label="Your Message*"
+                    multiline
+                    rows={5}
+                    fullWidth
+                    required
+                    variant="outlined"
+                  />
+                </Grid>
+
+                <Grid size={{ xs: 12 }} textAlign="center">
+                  <Button
+                    variant="contained"
+                    sx={{
+                      background: 'linear-gradient(90deg, #1a237e 0%, #3949ab 100%)',
+                      px: 6,
+                      py: 1.5,
+                      borderRadius: '30px',
+                      fontWeight: 'bold',
+                      letterSpacing: 1,
+                      transition: '0.3s',
+                      '&:hover': {
+                        background: 'linear-gradient(90deg, #3949ab 0%, #1a237e 100%)',
+                        transform: 'translateY(-2px)',
+                      },
+                    }}
+                  >
+                    SEND MESSAGE
+                  </Button>
+                </Grid>
               </Grid>
-            </Grid>
+            </Paper>
           </Grid>
         </Grid>
       </Box>
@@ -133,7 +204,7 @@ const ContactUs = () => {
           width="100%"
           height="400"
           style={{ border: 0 }}
-          allowFullScreen=""
+          allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         ></iframe>

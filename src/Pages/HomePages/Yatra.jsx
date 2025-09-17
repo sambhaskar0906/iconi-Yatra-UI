@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Typography,
   Grid,
@@ -6,12 +6,12 @@ import {
   Divider,
   Button,
 } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
-import PackageCard from '../../Components/PackageCard'
+import PackageCard from '../../Components/PackageCard';
+import bannerImg from '../../assets/Banner/banner3.jpg';
 
 // Package data
 const packages = [
- { id: '11', dpkg: '1001', title: 'Europe1', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_408/pkg_408_main.png?1751611781411' },
+  { id: '11', dpkg: '1001', title: 'Europe1', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_408/pkg_408_main.png?1751611781411' },
   { id: '22', dpkg: '1002', title: 'Thailand1', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_75/pkg_75_main.jpg?1751613238511' },
   { id: '33', dpkg: '1003', title: 'Singapore1', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_315/pkg_315_main.png?1751613328441' },
   { id: '44', dpkg: '1004', title: 'Singapore1', image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_314/pkg_314_main.png?1751613328441' },
@@ -30,63 +30,99 @@ const packages = [
 ];
 
 const Yatra = () => {
+  const [visibleCount, setVisibleCount] = useState(8); // initially show 8 packages
+
+  const loadMore = () => setVisibleCount((prev) => prev + 8);
+
   return (
-    <Box sx={{ px: 2, width: '100%', }}>
-      {/* Title */}
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="h6" fontWeight="bold">
-          ICONIC <span style={{ color: 'red' }}>PACKAGES</span>
-        </Typography>
-        <Divider sx={{ mt: 1, borderColor: '#ccc', borderBottomWidth: 5 }} />
-      </Box>
-
-      {/* Cards Grid */}
-      <Grid container spacing={3} sx={{backgroundPosition: 'center' , px: 1,  textAlign: 'center', justifyContent: 'center'}}>
-        {packages.map((pkg, index) => (
-          <Grid
-            item
-            xs={12}       // 1 column on mobile
-            sm={6}        // 2 columns on tablet
-            md={3}        // 4 columns on desktop
-            key={index}
-            sx={{
-              display: 'flex',
-              backgroundPosition:'center',justifyContent:'center'
-            }}
-          >
-            <Box sx={{ width: '100%', maxWidth: 320 }}>
-              <PackageCard {...pkg} />
-            </Box>
-          </Grid>
-        ))}
-      </Grid>
-
-      {/* "Click More" Button */}
+    <>
+      {/* Hero Banner */}
       <Box
         sx={{
-          mt: 4,
+          height: { xs: 220, md: 300 },
+          backgroundImage: `url(${bannerImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
           display: 'flex',
-          justifyContent: 'center',
           alignItems: 'center',
+          justifyContent: 'center',
+          color: '#fff',
+          textAlign: 'center',
+          position: 'relative',
         }}
       >
-        <Button
-          component={RouterLink}
-          to="/"
-          variant="contained"
+        {/* Overlay */}
+        <Box
           sx={{
-            width: { xs: '100%', sm: 300 },
-            backgroundColor: '#4caf50',
-            color: '#fff',
-            fontWeight: 'bold',
-            textTransform: 'none',
-            '&:hover': { backgroundColor: '#43a047' },
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            bgcolor: 'rgba(0,0,0,0.5)',
           }}
-        >
-          Click More
-        </Button>
+        />
+        {/* Banner Text */}
+        <Box sx={{ position: 'relative', zIndex: 1 }}>
+          <Typography variant="h3" fontWeight="bold" sx={{
+            fontSize: { xs: '1.8rem', md: '2rem' },
+          }}>
+            ICONIC PACKAGES
+          </Typography>
+          <Typography variant="subtitle1" sx={{
+            fontSize: { xs: '1rem', md: '1rem' },
+          }}>
+            Explore Our Best Travel Deals
+          </Typography>
+        </Box>
       </Box>
-    </Box>
+      <Box sx={{ px: { xs: 2, md: 5 }, width: '100%', py: 6 }}>
+        {/* Title */}
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="h6" fontWeight="bold">
+            ICONIC <span style={{ color: 'red' }}>PACKAGES</span>
+          </Typography>
+          <Divider sx={{ mt: 1, borderColor: '#ccc', borderBottomWidth: 5 }} />
+        </Box>
+
+        {/* Cards Grid */}
+        <Grid container spacing={3} sx={{ textAlign: 'center', justifyContent: 'center' }}>
+          {packages.slice(0, visibleCount).map((pkg, index) => (
+            <Grid
+              size={{ xs: 12, sm: 6, md: 3 }}
+              key={index}
+              sx={{ display: 'flex', justifyContent: 'center' }}
+            >
+              <Box sx={{ width: '100%', maxWidth: 320 }}>
+                <PackageCard {...pkg} />
+              </Box>
+            </Grid>
+          ))}
+        </Grid>
+
+        {/* Load More Button */}
+        {visibleCount < packages.length && (
+          <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center' }}>
+            <Button
+              variant="contained"
+              onClick={loadMore}
+              sx={{
+                width: { xs: '100%', sm: 300 },
+                backgroundColor: '#4caf50',
+                color: '#fff',
+                fontWeight: 'bold',
+                textTransform: 'none',
+                borderRadius: 3,
+                py: 1.5,
+                '&:hover': { backgroundColor: '#43a047' },
+              }}
+            >
+              Click More
+            </Button>
+          </Box>
+        )}
+      </Box>
+    </>
   );
 };
 

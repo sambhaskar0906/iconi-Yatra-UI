@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   AppBar,
   Toolbar,
@@ -10,75 +10,139 @@ import {
   useMediaQuery,
   useTheme,
   Box,
-} from '@mui/material';
-import {
-  Email,
-  Facebook,
-  Instagram,
-  WhatsApp
-} from '@mui/icons-material';
-import SearchIcon from '@mui/icons-material/Search';
-import SearchBar from './SearchBar';
+  Divider,
+} from "@mui/material";
+import { Email, Facebook, Instagram, WhatsApp } from "@mui/icons-material";
 
 const Header = () => {
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   return (
-    <Box sx={{ width: '100%' }}>
-      <AppBar position="static" sx={{ bgcolor: '#1f3c65' }}>
+    <Box sx={{ width: "100%" }}>
+      <AppBar
+        position="static"
+        sx={{
+          bgcolor: "#1f3c65",
+          py: 0.5,
+          boxShadow: "none",
+        }}
+      >
         <Container maxWidth="xl">
-          <Toolbar sx={{ justifyContent: 'space-between', flexWrap: 'wrap', px: 0 }}>
-
-            {/* Left Section */}
-            <Stack direction="row" spacing={1.5} alignItems="center" flexWrap="wrap">
-              <IconButton size="small" color="inherit" component="a" href="mailto:info@iconicyatra.com">
+          <Toolbar
+            disableGutters
+            sx={{
+              justifyContent: isMobile ? "center" : "space-between",
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: isMobile ? "center" : "center",
+              gap: isMobile ? 1 : 0,
+            }}
+          >
+            {/* LEFT SECTION (Contacts) */}
+            <Stack
+              direction={isMobile ? "row" : "row"}
+              spacing={isMobile ? 2 : 2}
+              alignItems="center"
+              justifyContent="center"
+              flexWrap="wrap"
+              sx={{ color: "#fff", fontSize: 14 }}
+            >
+              {/* Email */}
+              <Stack direction="row" alignItems="center" spacing={0.5}>
                 <Email fontSize="small" />
-              </IconButton>
+                <Typography
+                  variant="body2"
+                  component="a"
+                  href="mailto:info@iconicyatra.com"
+                  sx={{
+                    color: "#fff",
+                    textDecoration: "none",
+                    fontWeight: 500,
+                    "&:hover": { color: "#ffcc00" },
+                  }}
+                >
+                  info@iconicyatra.com
+                </Typography>
+              </Stack>
+
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{
+                  bgcolor: "rgba(255,255,255,0.3)",
+                  display: { xs: "none", sm: "block" },
+                }}
+              />
+
+              {/* WhatsApp */}
               <Typography
                 variant="body2"
-                component="a"
-                href="mailto:info@iconicyatra.com"
-                sx={{ color: '#fff', textDecoration: 'none' }}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  fontWeight: 500,
+                }}
               >
-                info@iconicyatra.com
-              </Typography>
-              <Typography variant="body2" sx={{ color: '#fff' }}>
-                |
-              </Typography>
-              <Typography variant="body2" sx={{ color: '#fff' }}>
-                <WhatsApp fontSize="small" /> +917053900957
-              </Typography>
-              <Typography variant="body2" sx={{ color: '#fff' }}>
-                |
-              </Typography>
-              <Typography variant="body2" sx={{ color: '#fff' }}>
-                <strong> Support (24 X 7):</strong> +911202555001
+                <WhatsApp fontSize="small" sx={{ mr: 0.5 }} /> +91 70539 00957
               </Typography>
 
-              <SearchBar />
-              <Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap" mt={isMobile ? 1 : 0} sx={{ ml: 1 }}>
-                <Typography variant="body2" color="white"  >Follow Us On</Typography>
-                <IconButton size="small" color="inherit" href="https://facebook.com" target="_blank">
-                  <Facebook fontSize="small" />
-                </IconButton>
-                <IconButton size="small" color="inherit" href="https://instagram.com" target="_blank">
-                  <Instagram fontSize="small" />
-                </IconButton>
-                <IconButton size="small" color="inherit" href="https://wa.me/919999999999" target="_blank">
-                  <WhatsApp fontSize="small" />
-                </IconButton>
-              </Stack>
-              <Typography variant="body2" sx={{ color: '#fff' }}>
-                |
-              </Typography>
-              <Link href="/payment" color="inherit" underline="none" sx={{ ml: 1, fontWeight: 600 }}>
+            </Stack>
+
+            {/* Divider between sections for XS only */}
+            {isMobile && (
+              <Divider
+                sx={{
+                  my: 1,
+                  borderColor: "rgba(255,255,255,0.3)",
+                  width: "100%",
+                }}
+              />
+            )}
+
+            {/* RIGHT SECTION (Social + Links) */}
+            <Stack
+              direction="row"
+              spacing={2}
+              alignItems="center"
+              justifyContent="center"
+              flexWrap="wrap"
+              sx={{ color: "#fff", fontSize: 14 }}
+            >
+
+              {/* Payment */}
+              <Link
+                href="/payment"
+                color="inherit"
+                underline="none"
+                sx={{
+                  fontWeight: 600,
+                  whiteSpace: "nowrap",
+                  "&:hover": { color: "#ffcc00" },
+                }}
+              >
                 Payment Now
               </Link>
-              <Typography variant="body2" sx={{ color: '#fff' }}>
-                |
-              </Typography>
-              <Link href="https://iconicyatra.travserver.com/crm/login" color="inherit" underline="none" sx={{ fontWeight: 600 }}>
+
+              <Divider
+                orientation="vertical"
+                flexItem
+                sx={{
+                  bgcolor: "rgba(255,255,255,0.3)",
+                  display: { xs: "none", sm: "block" },
+                }}
+              />
+
+              {/* Admin */}
+              <Link
+                href="https://iconicyatra.travserver.com/crm/login"
+                color="inherit"
+                underline="none"
+                sx={{
+                  fontWeight: 600,
+                  whiteSpace: "nowrap",
+                  "&:hover": { color: "#ffcc00" },
+                }}
+              >
                 Admin
               </Link>
             </Stack>

@@ -1,13 +1,40 @@
 import React from 'react';
-import { Box, Grid, Typography, Divider, useTheme, useMediaQuery } from '@mui/material';
+import { Box, Grid, Typography, useTheme, useMediaQuery } from '@mui/material';
 import CountUp from 'react-countup';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import PeopleIcon from '@mui/icons-material/People';
+import PublicIcon from '@mui/icons-material/Public';
+import StarIcon from '@mui/icons-material/Star';
 
-const AchievementItem = ({ number, suffix, label }) => (
-  <Box textAlign="center" px={2}>
-    <Typography variant="h4" fontWeight="bold" color="primary">
+const AchievementItem = ({ number, suffix, label, Icon }) => (
+  <Box
+    textAlign="center"
+    sx={{
+      py: 4,
+      px: 3,
+      background: 'white',
+      borderRadius: 3,
+      boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+      transition: 'transform 0.3s, box-shadow 0.3s',
+      '&:hover': {
+        transform: 'translateY(-6px)',
+        boxShadow: '0 8px 20px rgba(0,0,0,0.12)',
+      },
+    }}
+  >
+    <Box
+      sx={{
+        mb: 2,
+        display: 'flex',
+        justifyContent: 'center',
+      }}
+    >
+      <Icon sx={{ fontSize: 40, color: '#555' }} />
+    </Box>
+    <Typography variant="h4" fontWeight="bold" color="#333">
       <CountUp end={number} duration={2.5} suffix={suffix} />
     </Typography>
-    <Typography variant="subtitle1" mt={1} sx={{ fontWeight: 500 }}>
+    <Typography variant="subtitle1" mt={1} sx={{ fontWeight: 500, color: '#666' }}>
       {label}
     </Typography>
   </Box>
@@ -18,21 +45,30 @@ const Achievements = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const achievements = [
-    { number: 9, suffix: '+', label: 'Years of Experience' },
-    { number: 100, suffix: '+', label: 'Travel Experts' },
-    { number: 1500, suffix: '+', label: 'Happy Travelers' },
-    { number: 25, suffix: '+', label: 'Destinations Covered' },
+    { number: 9, suffix: '+', label: 'Years of Experience', Icon: EmojiEventsIcon },
+    { number: 100, suffix: '+', label: 'Travel Experts', Icon: PeopleIcon },
+    { number: 1500, suffix: '+', label: 'Happy Travelers', Icon: StarIcon },
+    { number: 25, suffix: '+', label: 'Destinations Covered', Icon: PublicIcon },
   ];
 
   return (
-    <Box sx={{ px: 2, width: '100%', }}>
-      <Box sx={{justifyContent: 'center', alignItems: 'center', backgroundPosition: 'center',}}>
+    <Box
+      sx={{
+        px: 2,
+        py: 10,
+        background: '#f9f9f9',
+      }}
+    >
       <Typography
         variant="h4"
         align="center"
         fontWeight="bold"
         gutterBottom
-        sx={{ color: '#1b1f3b' }}
+        sx={{
+          background: 'linear-gradient(90deg, #ff5722, #e91e63)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent'
+        }}
       >
         Our Achievements
       </Typography>
@@ -41,25 +77,21 @@ const Achievements = () => {
         container
         spacing={4}
         justifyContent="center"
-        alignItems="center"
-        sx={{ maxWidth: '1200px', mx: 'auto', mt: 4, mb:2 }}
+        alignItems="stretch"
+        sx={{ maxWidth: '1200px', mx: 'auto' }}
       >
         {achievements.map((item, index) => (
-          <React.Fragment key={index}>
-            <Grid item xs={12} sm={6} md={3}>
-              <AchievementItem number={item.number} suffix={item.suffix} label={item.label} />
-            </Grid>
-
-            {/* Divider between cards only for desktop view */}
-            {!isMobile && index !== achievements.length - 1 && (
-              <Divider orientation="vertical" flexItem sx={{ mx: 1 }} />
-            )}
-          </React.Fragment>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={index}>
+            <AchievementItem
+              number={item.number}
+              suffix={item.suffix}
+              label={item.label}
+              Icon={item.Icon}
+            />
+          </Grid>
         ))}
       </Grid>
     </Box>
-    </Box>
-   
   );
 };
 

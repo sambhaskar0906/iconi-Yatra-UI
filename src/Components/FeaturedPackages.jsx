@@ -9,7 +9,6 @@ import {
 import { Link as RouterLink } from 'react-router-dom';
 import PackageCard from '../Components/PackageCard';
 
-// Package data
 const packages = [
   {
     image: 'https://www.travserver.com/travelingfuns/uploads/packages/pkg_392/pkg_392_main.png?1751518453969',
@@ -71,31 +70,62 @@ const packages = [
 
 const FeaturedPackages = () => {
   return (
-    <Box sx={{ px: 5, width: '100%', }}>
-      <Box sx={{justifyContent: 'center', alignItems: 'center', backgroundPosition: 'center',}}>
+    <Box sx={{ px: { xs: 2, md: 5 }, py: 6, width: '100%', background: '#fafafa' }}>
       {/* Title */}
-      <Box sx={{ mb: 1, mt:1 }}>
-        <Typography variant="h5" fontWeight="bold">
-          LATEST <span style={{ color: 'red' }}>PACKAGES</span>
+      <Box textAlign="center" mb={5}>
+        <Typography
+          variant="h4"
+          fontWeight="bold"
+          sx={{
+            background: 'linear-gradient(90deg, #ff5722, #e91e63)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }}
+        >
+          LATEST PACKAGES
         </Typography>
-        <Divider sx={{ borderColor: '#ccc', borderBottomWidth: 5 }} />
+        <Divider
+          sx={{
+            borderColor: 'transparent',
+            height: '5px',
+            width: '200px',
+            mx: 'auto',
+            mt: 1.5,
+            borderRadius: 3,
+            background: 'linear-gradient(90deg, #ff9800, #f44336)',
+          }}
+        />
+        <Typography
+          variant="subtitle1"
+          sx={{ mt: 1, color: '#555', fontStyle: 'italic' }}
+        >
+          Discover our handpicked travel experiences
+        </Typography>
       </Box>
 
       {/* Cards Grid */}
-      <Grid container spacing={3} sx={{backgroundPosition: 'center',  textAlign: 'center', justifyContent: 'center'}}>
-         {packages.slice(0, 8).map((pkg, index) => (
+      <Grid container spacing={4} justifyContent="center">
+        {packages.slice(0, 8).map((pkg, index) => (
           <Grid
-            item
-            xs={12}       // 1 column on mobile
-            sm={6}        // 2 columns on tablet
-            md={3}        // 4 columns on desktop
+            size={{ xs: 12, sm: 6, md: 3 }}
             key={index}
-            sx={{
-              display: 'flex',
-              backgroundPosition:'center',justifyContent:'center'
-            }}
+            sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', }}
           >
-            <Box sx={{ width: '100%', maxWidth: 320, margin:'13px' }}>
+            <Box
+              sx={{
+                width: '100%',
+                maxWidth: 300,
+                borderRadius: 4,
+                overflow: 'hidden',
+                boxShadow: '0px 6px 16px rgba(0,0,0,0.12)',
+                transition: 'transform 0.4s ease, box-shadow 0.4s ease',
+                position: 'relative',
+                '&:hover': {
+                  transform: 'translateY(-10px) scale(1.05)',
+                  boxShadow: '0px 12px 24px rgba(0,0,0,0.2)',
+                },
+              }}
+            >
               <PackageCard {...pkg} />
             </Box>
           </Grid>
@@ -103,35 +133,32 @@ const FeaturedPackages = () => {
       </Grid>
 
       {/* "Click More" Button */}
-      <Box
-        sx={{
-          mt: 1,
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          px: { xs: 2, sm: 4 },
-        }}
-      >
+      <Box textAlign="center" mt={6}>
         <Button
           component={RouterLink}
           to="/all-latest-packages"
           variant="contained"
-          fullWidth
           sx={{
-            maxWidth: 300, 
-            backgroundColor: '#4caf50',
-            color: '#fff',
+            px: 5,
+            py: 1.7,
+            fontSize: '1rem',
             fontWeight: 'bold',
+            borderRadius: '40px',
+            background: 'linear-gradient(90deg, #43a047, #66bb6a)',
+            boxShadow: '0px 6px 18px rgba(0,0,0,0.25)',
             textTransform: 'none',
-            '&:hover': { backgroundColor: '#43a047' },
+            transition: 'all 0.3s ease',
+            '&:hover': {
+              background: 'linear-gradient(90deg, #2e7d32, #43a047)',
+              boxShadow: '0px 10px 22px rgba(0,0,0,0.35)',
+              transform: 'translateY(-3px)',
+            },
           }}
         >
           Click More
         </Button>
       </Box>
     </Box>
-    </Box>
-    
   );
 };
 

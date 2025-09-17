@@ -1,114 +1,153 @@
 import React from 'react';
-import {
-  Box,
-  Grid,
-  Typography,
-  Link,
-  Stack,
-} from '@mui/material';
+import { Box, Grid, Typography, Link, Stack, IconButton } from '@mui/material';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import CallIcon from '@mui/icons-material/Call';
 import EmailIcon from '@mui/icons-material/Email';
 import { Link as RouterLink } from 'react-router-dom';
 import Calendar from './Calendar';
+import logo from '../assets/Logo/logoiconic.jpg';
+import { Facebook, Instagram, WhatsApp } from "@mui/icons-material";
 
 const Footer = () => {
   return (
-    <Box sx={{ width: '100%' }}>
-      <Box sx={{ bgcolor: '#1f3c65', color: '#fff', px: { xs: 2, sm: 4 }, py: { xs: 4, sm: 6 } }}>
-        <Grid container spacing={4} justifyContent="center">
-          {/* About Section */}
-          <Grid item xs={12} sm={6} md={3} textAlign={{ xs: 'center', md: 'left' }}>
-            <Box sx={{ mt: 2 }}>
-              <img
-                src="https://www.travserver.com/iconicyatra/uploads/logo/company/company_logo.png?1751446251815"
-                alt="Logo"
-                height="70"
-                style={{ maxWidth: '100%', height: 'auto' }}
-              />
-              <Typography variant="h5" sx={{ mt: 2 }}>
-                About Iconic yatra.
+    <Box sx={{ width: '100%', background: '#1f3c65', color: '#fff', px: { xs: 3, sm: 5 }, pt: 6, pb: 2 }}>
+
+      {/* Top Footer Sections */}
+      <Grid container spacing={4} justifyContent="center">
+        {/* About Section */}
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Box sx={{ mt: 1 }}>
+            <img src={logo} alt="Logo" height="55" style={{ maxWidth: '100%' }} />
+            <Typography variant="h6" sx={{ mt: 2, mb: 1 }}>
+              About Iconic Yatra
+            </Typography>
+            <Typography variant="body2" sx={{ lineHeight: 1.6 }}>
+              Iconic Yatra is a best and affordable online travel platform, offering an extensive range of travel solutions tailored to meet every traveler’s needs.
+            </Typography>
+            {/* Social Icons */}
+            <Stack direction="row" spacing={0.5} alignItems="center" mt={2}>
+              <Typography
+                variant="body2"
+                sx={{ whiteSpace: "nowrap", fontWeight: 500 }}
+              >
+                Follow Us:
               </Typography>
-              <Typography variant="body1">
-                Iconic Yatra is Best and Affordable<br />
-                online Travel Platform, offering <br />
-                an extensive range of travel<br />
-                solutions tailored to meet<br />
-                every travelers needs.
-              </Typography>
-            </Box>
-          </Grid>
-
-          {/* Quick Links */}
-          <Grid item xs={12} sm={6} md={2}>
-            <Typography variant="h6" sx={{ letterSpacing: 0.5, py: 2, textAlign: { xs: 'center', md: 'left' } }}>
-              IMPORTANT LINK
-            </Typography>
-            <Stack spacing={1} alignItems={{ xs: 'center', md: 'flex-start' }}>
-              <Link component={RouterLink} to="/gujarat" underline="hover" color="inherit">› Gujarat</Link>
-              <Link component={RouterLink} to="/himachal" underline="hover" color="inherit">› Himachal</Link>
-              <Link component={RouterLink} to="/kashmir" underline="hover" color="inherit">› Kashmir</Link>
-              <Link component={RouterLink} to="/chardham" underline="hover" color="inherit">› Chardham</Link>
-              <Link component={RouterLink} to="/kerala" underline="hover" color="inherit">› Kerala</Link>
-              <Link component={RouterLink} to="/terms" underline="hover" color="inherit">› Terms & Conditions</Link>
-              <Link component={RouterLink} to="/careers" underline="hover" color="inherit">› Careers</Link>
+              <IconButton
+                size="small"
+                color="inherit"
+                href="https://facebook.com"
+                target="_blank"
+                sx={{ "&:hover": { color: "#1877f2" } }}
+              >
+                <Facebook fontSize="small" />
+              </IconButton>
+              <IconButton
+                size="small"
+                color="inherit"
+                href="https://instagram.com"
+                target="_blank"
+                sx={{ "&:hover": { color: "#e1306c" } }}
+              >
+                <Instagram fontSize="small" />
+              </IconButton>
+              <IconButton
+                size="small"
+                color="inherit"
+                href="https://wa.me/919999999999"
+                target="_blank"
+                sx={{ "&:hover": { color: "#25d366" } }}
+              >
+                <WhatsApp fontSize="small" />
+              </IconButton>
             </Stack>
-          </Grid>
-
-          {/* Our Menu */}
-          <Grid item xs={12} sm={6} md={3}>
-            <Typography variant="h6" sx={{ letterSpacing: 1.5, py: 2, textAlign: { xs: 'center', md: 'left' } }}>
-              OUR MENU
+            {/* Support */}
+            <Typography variant="body2" sx={{ fontWeight: 500 }}>
+              <strong>Support (24x7):</strong> +91 120 2555001
             </Typography>
-            <Stack spacing={1} alignItems={{ xs: 'center', md: 'flex-start' }}>
-              <Link component={RouterLink} to="/about" underline="hover" color="inherit">› About us</Link>
-              <Link component={RouterLink} to="/blogs" underline="hover" color="inherit">› Latest Blogs</Link>
-              <Link component={RouterLink} to="/gallary" underline="hover" color="inherit">› Gallary</Link>
-              <Link component={RouterLink} to="/honeymoon" underline="hover" color="inherit">› Honeymoon tours</Link>
-              <Link component={RouterLink} to="/testimonial" underline="hover" color="inherit">›Testimonials</Link>
-              <Link component={RouterLink} to="/contact" underline="hover" color="inherit">› Contact us</Link>
-              <Link component={RouterLink} to="https://newscollage.travserver.com/newstoday.html" underline="hover" color="inherit">› Latest News</Link>
-            </Stack>
-          </Grid>
-
-          {/* Contact Us */}
-          <Grid item xs={12} md={4}>
-            <Typography variant="h6" sx={{ letterSpacing: 1.5, py: 2, textAlign: { xs: 'center', md: 'left' } }}>
-              CONTACT US
-            </Typography>
-            <Stack spacing={1} alignItems={{ xs: 'center', md: 'flex-start' }}>
-              <Box sx={{ display: 'flex', alignItems: 'flex-start', textAlign: { xs: 'center', md: 'left' } }}>
-                <LocationOnIcon sx={{ mr: 1 }} />
-                <Typography variant="body2">
-                  Rayos Building, Sector 63 Rd, C Block, Sector 63,<br /> Noida, Uttar Pradesh 201301
-                </Typography>
-              </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                <CallIcon sx={{ mr: 1 }} />
-                <Typography variant="body2">+91 9958120707 / +91 9990273606</Typography>
-              </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                <EmailIcon sx={{ mr: 1 }} />
-                <Typography variant="body2">info@iconicyatra.com</Typography>
-              </Box>
-              <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                <EmailIcon sx={{ mr: 1 }} />
-                <Typography variant="body2">support@iconicyatra.com</Typography>
-              </Box>
-            </Stack>
-            <Box sx={{ mt: 2, display: 'flex', justifyContent: { xs: 'center', md: 'flex-start' } }}>
-              <Calendar />
-            </Box>
-          </Grid>
+          </Box>
         </Grid>
 
-        {/* Footer Bottom */}
-        <Box sx={{ borderTop: '1px solid #444', mt: 3, pt: 1.5, textAlign: 'center' }}>
-          <Typography variant="body1" sx={{ color: '#ccc' }}>
-            Copyright © 2025 <Box component="span" sx={{ color: 'yellow' }}>iconicyatra.com</Box> All rights reserved. 
-            <span> © Iconic Pvt. Ltd. Recognized by Ministry of Tourism, Govt of India.</span>
+        {/* Important Links */}
+        <Grid size={{ xs: 12, sm: 6, md: 2.5 }}>
+          <Typography variant="h6" sx={{ letterSpacing: 0.5, py: 2 }}>
+            IMPORTANT LINKS
           </Typography>
-        </Box>
+          <Stack spacing={1} alignItems={{ md: 'flex-start' }}>
+            {['Gujarat', 'Himachal', 'Kashmir', 'Chardham', 'Kerala', 'Terms & Conditions', 'Careers'].map((link, idx) => (
+              <Link
+                key={idx}
+                component={RouterLink}
+                to={`/${link.toLowerCase().replace(/ & /g, '-').replace(/ /g, '')}`}
+                underline="hover"
+                color="inherit"
+                sx={{ '&:hover': { color: '#ffd700' }, transition: '0.3s' }}
+              >
+                › {link}
+              </Link>
+            ))}
+          </Stack>
+        </Grid>
+
+        {/* Our Menu */}
+        <Grid size={{ xs: 12, sm: 6, md: 2 }}>
+          <Typography variant="h6" sx={{ letterSpacing: 1, py: 2 }}>
+            OUR MENU
+          </Typography>
+          <Stack spacing={1} alignItems={{ md: 'flex-start' }}>
+            {['About us', 'Latest Blogs', 'Gallery', 'Honeymoon tours', 'Testimonials', 'Contact us', 'Latest News'].map((link, idx) => (
+              <Link
+                key={idx}
+                component={RouterLink}
+                to={`/${link.toLowerCase().replace(/ /g, '')}`}
+                underline="hover"
+                color="inherit"
+                sx={{ '&:hover': { color: '#ffd700' }, transition: '0.3s' }}
+              >
+                › {link}
+              </Link>
+            ))}
+          </Stack>
+        </Grid>
+
+        {/* Contact Us */}
+        <Grid size={{ xs: 12, sm: 6, md: 3.5 }}>
+          <Typography variant="h6" sx={{ letterSpacing: 1, py: 2 }}>
+            CONTACT US
+          </Typography>
+          <Stack spacing={1} alignItems={{ md: 'flex-start' }}>
+            <Box sx={{ display: 'flex', alignItems: 'flex-start' }}>
+              <LocationOnIcon sx={{ mr: 1 }} />
+              <Typography variant="body2" sx={{ lineHeight: 1.5 }}>
+                Rayos Building, Sector 63 Rd, C Block, Sector 63, Noida, Uttar Pradesh 201301
+              </Typography>
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <CallIcon sx={{ mr: 1 }} />
+              <Typography variant="body2">+91 9958120707 / +91 9990273606</Typography>
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <EmailIcon sx={{ mr: 1 }} />
+              <Typography variant="body2">info@iconicyatra.com</Typography>
+            </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <EmailIcon sx={{ mr: 1 }} />
+              <Typography variant="body2">support@iconicyatra.com</Typography>
+            </Box>
+          </Stack>
+
+          {/* Calendar */}
+          <Box sx={{ mt: 3, display: 'flex', justifyContent: { md: 'flex-start' } }}>
+            <Calendar />
+          </Box>
+        </Grid>
+      </Grid>
+
+      {/* Bottom Footer */}
+      <Box sx={{ borderTop: '1px solid rgba(255,255,255,0.3)', mt: 4, pt: 2, textAlign: 'center' }}>
+        <Typography variant="body2" sx={{ color: '#ccc' }}>
+          © 2025 <Box component="span" sx={{ fontWeight: 'bold', color: '#ffd700' }}>iconicyatra.com</Box>. All rights reserved.
+          Recognized by Ministry of Tourism, Govt of India.
+        </Typography>
       </Box>
     </Box>
   );

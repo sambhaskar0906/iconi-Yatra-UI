@@ -1,16 +1,14 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material'
+import { Box, Divider, Typography } from '@mui/material'
 
 const PopularDestinations = () => {
   return (
-    <Box sx={{ width: '100%' }}>
-    <div>
-    <Typography variant="h4" sx={{ fontWeight: 'bold', textAlign: 'center' }}>
-          Popular <span style={{ color: 'red' }}>Destinations</span>
-    </Typography>
-    </div>
-    </Box>
-
+    <Box textAlign="center" mb={3} px={3} py={5}>
+      <Typography variant="h5" fontWeight="bold">
+        Popular <span style={{ color: 'red' }}>Destinations</span>
+      </Typography>
+      <Divider sx={{ borderColor: '#ff5722', borderBottomWidth: 3, mx: 'auto', width: '200px' }} />
+    </Box >
   )
 }
 

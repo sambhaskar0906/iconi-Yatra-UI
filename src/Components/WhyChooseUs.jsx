@@ -11,22 +11,26 @@ import { useNavigate } from "react-router-dom";
 const features = [
   {
     title: "Safe and Secure Travel",
-    description: "Therefore, a safe and secure workplace is paramount for every organization as it is punishable by law if neglected...",
+    description:
+      "A safe and secure journey is our top priority — ensuring peace of mind every step of the way.",
     path: "/safe-and-secure-travel",
   },
   {
     title: "100% Guaranteed Services",
-    description: "A travel agency passionate about their work will ensure that you get the most out of your holiday....",
+    description:
+      "We go the extra mile to make your holidays seamless, reliable, and worry-free.",
     path: "/guaranteed-services",
   },
   {
-    title: "100% Satisfaction ",
-    description: "We assure to provide our customer maximum benefits...",
+    title: "100% Satisfaction",
+    description:
+      "Your happiness is our goal — personalized services designed just for you.",
     path: "/satisfaction",
   },
   {
     title: "Reliable & Trusted Travel Agency",
-    description: "Hindustan Journey provides travel to various places...",
+    description:
+      "With years of expertise, Iconic Yatra is your reliable travel partner.",
     path: "/reliable-and-trusted-agency",
   },
 ];
@@ -35,59 +39,92 @@ const WhyChooseUs = () => {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{px:5, width:'100%'}}>
-    <Box sx={{ textAlign: "center", mt:2, fontsize: '2.5rem' }}>
-      <Typography variant="h2" fontWeight="bold" gutterBottom>
-        Why Choose Iconic Yatra?
-      </Typography>
+    <Box sx={{ px: { xs: 2, sm: 4, md: 8 }, py: 8, width: "100%" }}>
+      {/* Section Heading */}
+      <Box sx={{ textAlign: "center", mb: 6 }}>
+        <Typography
+          variant="h4"
+          fontWeight="bold"
+          gutterBottom
+          sx={{ position: "relative", display: "inline-block" }}
+        >
+          Why Choose <span style={{ color: "#ff5722" }}>Iconic Yatra?</span>
+          <Box
+            sx={{
+              position: "absolute",
+              bottom: -6,
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "60%",
+              height: "3px",
+              bgcolor: "#ff5722",
+              borderRadius: 2,
+            }}
+          />
+        </Typography>
+        <Typography
+          variant="subtitle1"
+          color="text.secondary"
+          sx={{ mt: 2, maxWidth: 600, mx: "auto" }}
+        >
+          Experience unmatched travel services designed to make your journey
+          safe, comfortable, and memorable.
+        </Typography>
+      </Box>
 
-      <Grid container spacing={8} justifyContent="center"mt={6}>
+      {/* Features Grid */}
+      <Grid container spacing={6} justifyContent="center">
         {features.map((item, index) => (
-          <Grid item xs={24} sm={12} md={6} key={index}>
+          <Grid item xs={12} sm={6} md={3} key={index}>
             <Box
               onClick={() => navigate(item.path)}
               sx={{
+                textAlign: "center",
                 cursor: "pointer",
-                textAlign: 'center',
-                "&:hover .circle-card": {
-                  transform: "scale(1.1)",
+                transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                "&:hover": {
+                  transform: "translateY(-8px)",
                 },
               }}
             >
-              {/* Circular Card with Icon */}
+              {/* Circle Icon */}
               <Paper
-                className="circle-card"
-                elevation={4}
+                elevation={6}
                 sx={{
-                  width: 100,
-                  height: 100,
+                  width: 80,
+                  height: 80,
                   borderRadius: "50%",
-                  bgcolor: "red",
+                  background: "linear-gradient(135deg, #ff5722, #ff9800)",
                   color: "#fff",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   mx: "auto",
-                  transition: "transform 0.3s ease",
+                  mb: 2,
+                  transition: "all 0.4s ease",
+                  "&:hover": {
+                    boxShadow: "0px 10px 25px rgba(255, 87, 34, 0.5)",
+                  },
                 }}
               >
-                <AttachMoneyIcon sx={{ fontSize: 40 }} />
+                <AttachMoneyIcon sx={{ fontSize: 30 }} />
               </Paper>
 
-              {/* Title Below Circle */}
+              {/* Title */}
               <Typography
                 variant="h6"
                 fontWeight="bold"
+                gutterBottom
                 sx={{ mt: 1 }}
               >
                 {item.title}
               </Typography>
 
-              {/* Description Below Title */}
+              {/* Description */}
               <Typography
                 variant="body2"
-                color="textSecondary"
-                sx={{ mt: 1, maxWidth: 200, mx: "auto" }}
+                color="text.secondary"
+                sx={{ maxWidth: 220, mx: "auto" }}
               >
                 {item.description}
               </Typography>
@@ -95,7 +132,6 @@ const WhyChooseUs = () => {
           </Grid>
         ))}
       </Grid>
-    </Box>
     </Box>
   );
 };
